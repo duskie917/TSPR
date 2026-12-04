@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kalkan kg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* VOICE: уверенный продукт кибербезопасности, жюри смотрит на большом экране
+   IDEA: консоль защиты — каждый слайд как экран живого продукта
+   PICTURE: щит Калкана в кольцах сканера, интерфейс проверки, панель статусов
+   COLOUR and TYPE: кремовый фон, тёмно-синий и золото логотипа; Manrope + JetBrains Mono
+   LAYOUT: сцена 1600×900, масштаб под экран, навигация поверх, у каждого слайда своя композиция */
+:root{color-scheme:light;--bk:#F4EDE0;--nv:#0F2A4A;--bl:#1F4E8C;--cy:#9A5F12;--gd:#D9A441;--ink:#13233A;--mu:#4A5568;--dim:#6B7280;--card:#FFFCF6;--ln:rgba(15,42,74,.13);--red:#B8321F;--amb:#9A5F12;--ok:#2E7D5B;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bk);color:var(--ink);font:500 20px/1.45 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#vp{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(1200px 700px at 15% 0%,#FBF6EC 0%,transparent 60%),radial-gradient(900px 600px at 95% 100%,#EFE3CC 0%,transparent 60%),var(--bk)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;border-radius:6px}
+.bgfx{position:absolute;inset:-60px;pointer-events:none}
+.grid{background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:64px 64px;opacity:.45;-webkit-mask:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);mask:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);animation:gridmove 24s linear infinite}
+@keyframes gridmove{to{background-position:64px 64px}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35}
+.o1{width:520px;height:520px;left:-120px;top:-140px;background:#F2D49A;animation:fl 14s ease-in-out infinite}
+.o2{width:460px;height:460px;right:-100px;bottom:-160px;background:#D7E1EE;animation:fl 17s ease-in-out infinite reverse}
+@keyframes fl{50%{transform:translate(40px,30px)}}
+.scan{display:none;position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,rgba(101,199,255,.6),transparent);animation:scan 7s linear infinite;opacity:.5}
+@keyframes scan{to{transform:translateY(900px)}}
+.slide{position:absolute;inset:0;padding:56px 72px 96px;opacity:0;visibility:hidden;transform:translateX(70px) scale(.985);filter:blur(10px);transition:opacity .7s var(--e),transform .8s var(--e),filter .7s var(--e),visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .7s var(--e),transform .8s var(--e),filter .7s var(--e)}
+.slide.past{transform:translateX(-70px) scale(.985)}
+.r{opacity:0}
+.on .r{animation:rin .9s var(--e) both;animation-delay:calc(var(--d,0)*90ms + 220ms)}
+@keyframes rin{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.on .sc{animation-name:sin}
+@keyframes sin{from{opacity:0;transform:scale(.9);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.top{display:flex;justify-content:space-between;align-items:center;font:600 14px/1 'JetBrains Mono',monospace;color:var(--dim);margin-bottom:26px}
+.top b{color:var(--cy);font-weight:600}
+.mini{display:flex;align-items:center;gap:10px}.mini img{width:30px;height:30px}
+.ey{font:600 15px/1 'JetBrains Mono',monospace;color:var(--cy);letter-spacing:.04em;margin-bottom:14px}
+.h2{font-size:44px;max-width:1456px}
+.sub{color:var(--mu);font-size:21px;margin-top:12px;max-width:1456px}
+.glass{background:var(--card);border:1px solid var(--ln);border-radius:22px;box-shadow:0 1px 2px rgba(15,42,74,.06),0 12px 32px rgba(15,42,74,.07)}
+.hov{transition:transform .35s var(--e),border-color .35s,box-shadow .35s}
+.hov:hover{transform:translateY(-4px);border-color:rgba(217,164,65,.7);box-shadow:0 18px 44px rgba(15,42,74,.14)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;font:600 15px/1 'JetBrains Mono',monospace;border:1px solid var(--ln);background:rgba(15,42,74,.05);color:var(--nv)}
+.src{margin:14px 0 0;font-size:15px;color:var(--dim)}
+</style>
+
+<div id="vp">
+<div id="stage">
+<div class="bgfx grid" data-px="6"></div>
+<div class="bgfx" data-px="14"><div class="orb o1"></div><div class="orb o2"></div></div>
+<div class="scan"></div>
+
+<!-- SLIDE 1 -->
+<style>
+.s1{display:grid;grid-template-columns:440px 1fr;gap:48px;align-items:center;height:700px}
+.logo-w{position:relative;width:400px;height:400px;margin:0 auto;display:grid;place-items:center}
+.logo-w img{width:280px;height:280px;position:relative;z-index:2;filter:drop-shadow(0 14px 28px rgba(15,42,74,.25));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(15,42,74,.16)}
+.ring.a{inset:30px;border-style:dashed;animation:spin 40s linear infinite}
+.ring.b{inset:-10px;border-color:rgba(15,42,74,.1);border-top-color:var(--gd);animation:spin 9s linear infinite}
+.ring.c{inset:70px;background:radial-gradient(circle,rgba(217,164,65,.28),transparent 70%);border:0;animation:pulse 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.6}}
+.on .logo-w{animation:logoin 1.4s var(--e) both}
+@keyframes logoin{from{opacity:0;transform:scale(.6) rotate(-8deg);filter:blur(16px)}to{opacity:1;transform:none;filter:none}}
+.h1{font-size:50px;line-height:1.06}
+.h1 em{font-style:normal;background:linear-gradient(90deg,var(--nv),#B7791F 50%,var(--nv));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s ease-in-out infinite}
+@keyframes shine{50%{background-position:100% 0}}
+.lead{font-size:20px;color:var(--mu);margin:16px 0 20px}
+.params{padding:20px 24px}
+.params h3{font:700 15px/1 'JetBrains Mono',monospace;color:var(--cy);margin-bottom:12px}
+.params ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:18px}
+.params li b{color:var(--ink)}.params li{color:var(--mu)}
+.fam{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:18px;padding:20px 24px;align-items:center}
+.fam h3{font-size:20px}.fam p{margin:8px 0 0;color:var(--mu);font-size:17px}
+.notif{background:#FFF5F1;border:1px solid rgba(184,50,31,.35);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.4}
+.notif .who{font:600 13px/1 'JetBrains Mono',monospace;color:var(--dim);margin-bottom:8px}
+.notif .warn{color:var(--red);font-weight:800}
+.chips{display:flex;gap:10px;margin-top:12px}
+</style>
+<section class="slide" data-title="Введение" aria-label="Слайд 1">
+<div class="top r"><span>КОНКУРС ПРОЕКТОВ АБЛ-ШБЛ • 1-Й ЭТАП</span><span>Слайд <b>1</b> из 6</span></div>
+<div class="s1">
+<div class="logo-w" data-px="-10"><div class="ring c"></div><div class="ring b"></div><div class="ring a"></div><div class="ring"></div><img src="logo.png" alt="Логотип Калкан"></div>
+<div>
+<div class="ey r" style="--d:2">КИБЕРБЕЗОПАСНОСТЬ ДЛЯ ВСЕХ</div>
+<h1 class="h1 r" style="--d:3">«<em>Калкан</em>»: проверка на мошенничество за секунды</h1>
+<p class="lead r" style="--d:4">Telegram-бот: пересылаешь подозрительное сообщение, ссылку, номер или файл — и сразу узнаёшь, обман ли это, какая это схема и что делать.</p>
+<div class="glass params r" style="--d:5"><h3>Параметры заявки (по регламенту):</h3><ul>
+<li><b>Команда:</b> 8 учеников, самостоятельная разработка</li>
+<li><b>Для кого:</b> вся семья — от школьников до бабушек и дедушек</li>
+<li><b>Языки:</b> русский и кыргызский</li>
+<li><b>Бюджет запуска:</b> 0 сом (бесплатные инструменты, прототип уже работает)</li></ul></div>
+<div class="glass fam r" style="--d:6">
+<div><h3>Семейный режим</h3><p style="color:var(--cy);margin-top:4px">Защищает родителей и старшее поколение</p><p>Близкий пересылает сообщение боту — а вы сразу получаете сигнал и успеваете позвонить. Текст сообщения не передаётся.</p>
+<div class="chips"><span class="pill">Кыргызча</span><span class="pill">Русский</span><span class="pill">0 сом</span></div></div>
+<div class="notif"><div class="who">Калкан → вам, сыну</div><span class="warn">⚠ Мама только что проверила подозрительное сообщение.</span><br>Очень похоже на мошенничество.<br>Схема: «служба безопасности банка»<br>Позвоните и убедитесь, что она не перевела деньги и не назвала код из СМС.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 2 -->
+<style>
+.s2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:20px}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;grid-column:1/-1}
+.stat{padding:16px 22px}
+.num{font:800 50px/1 Manrope,sans-serif;color:var(--nv);white-space:nowrap}
+.num small{font-size:26px;color:var(--cy)}
+.stat p{margin:8px 0 0;color:var(--mu);font-size:18px}
+.facts{padding:20px 24px}
+.facts h3,.risk h3,.hit h3{font-size:18px;margin-bottom:12px}
+.facts ul{margin:12px 0 0;padding-left:18px;color:var(--mu);font-size:16.5px;line-height:1.45}
+.facts li{margin-bottom:6px}.facts li b{color:var(--ink)}
+.bars{display:grid;gap:9px}
+.brow{display:grid;grid-template-columns:270px 1fr 44px;align-items:center;gap:12px;font-size:16px;color:var(--mu)}
+.brow strong{color:var(--ink);text-align:right;font-family:'JetBrains Mono',monospace}
+.bar{display:block;height:12px;border-radius:9px;background:rgba(15,42,74,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--nv),var(--gd));transition:width 1.4s var(--e) .7s}
+.on .bar i{width:var(--w)}
+.hit{padding:20px 24px;display:grid;gap:16px;align-content:start}
+.hrow{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.hrow .num{font-size:38px}
+.hrow p{margin:0 0 8px;color:var(--mu);font-size:16px}
+</style>
+<section class="slide" data-title="Проблема" aria-label="Слайд 2">
+<div class="top r"><span class="mini"><img src="logo.png" alt="">КАЛКАН</span><span>Слайд <b>2</b> из 6</span></div>
+<h2 class="h2 r" style="--d:1">Проблема: 1 140 киберпреступлений за 3 месяца</h2>
+<p class="sub r" style="--d:2">Целевая аудитория: все жители Кыргызстана, которые пользуются мессенджерами — от школьников до пенсионеров</p>
+<div class="s2">
+<div class="big3">
+<div class="glass stat hov r sc" style="--d:3"><div class="num" data-count="1500" data-suf="+">0</div><p>киберпреступлений за весь 2025 год</p></div>
+<div class="glass stat hov r sc" style="--d:4"><div class="num" data-count="1140">0</div><p>только за январь — март 2026 года</p></div>
+<div class="glass stat hov r sc" style="--d:5"><div class="num"><span data-count="40">0</span><small> из 47</small></div><p>опрошенных получали подозрительные сообщения за год</p></div>
+</div>
+<div class="glass facts r" style="--d:6"><h3>Факты и полевые доказательства команды:</h3>
+<div class="bars" aria-label="Самые частые схемы в опросе">
+<div class="brow"><span>«Лёгкая работа, крипта»</span><span class="bar"><i style="--w:42.6%"></i></span><strong>20</strong></div>
+<div class="brow"><span>Взломанный аккаунт знакомого</span><span class="bar"><i style="--w:29.8%"></i></span><strong>14</strong></div>
+<div class="brow"><span>«Выигрыш или форум»</span><span class="bar"><i style="--w:27.7%"></i></span><strong>13</strong></div>
+</div>
+<ul>
+<li><b>Мошенники в Telegram:</b> Нацбанк предупреждал о ботах с поддельными документами под его логотипом.</li>
+<li><b>Самые частые схемы в опросе:</b> «лёгкая работа, крипта» — 20, взломанный аккаунт знакомого — 14, «выигрыш или форум» — 13.</li>
+<li><b>Опрос 47 человек, от школьников до 54 лет:</b> 9 обманули или почти обманули, 3 потеряли от 5 000 до 50 000 сом, 22 не уверены, что распознают мошенника.</li>
+</ul></div>
+<div class="glass hit r" style="--d:7"><h3>Под ударом — родители и старшее поколение</h3>
+<div class="hrow"><div class="num"><span data-count="28">0</span><small> из 47</small></div><div><p>хотят, чтобы бот мог предупредить близких — это самая нужная функция в опросе</p><span class="bar"><i style="--w:59.6%"></i></span></div></div>
+<div class="hrow"><div class="num"><span data-count="22">0</span><small> из 47</small></div><div><p>опрошенных — в возрасте 35–54 лет, поколение родителей</p><span class="bar"><i style="--w:46.8%"></i></span></div></div>
+<div class="hrow"><div class="num"><span data-count="10">0</span><small> из 47</small></div><div><p>говорят на кыргызском или на обоих языках — бот нужен на родном языке</p><span class="bar"><i style="--w:21.3%"></i></span></div></div>
+</div>
+</div>
+<p class="src r" style="--d:8"><b style="color:var(--mu)">Академическая честность (источники данных):</b> 1) статистика киберпреступлений — 24.kg; 2) предупреждения Нацбанка КР; 3) онлайн-опрос команды (28–30 ноября 2026, n=47, ответы сохранены).</p>
+</section>
+
+<!-- SLIDE 3 -->
+<style>
+.s3{display:grid;grid-template-columns:600px 1fr;gap:34px;margin-top:24px}
+.steps{display:grid;gap:14px;align-content:start}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 20px;text-align:left;width:100%;border-radius:22px}
+.step .n{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:800 22px Manrope;background:rgba(15,42,74,.06);border:1px solid var(--ln);color:var(--nv);transition:.4s}
+.step h3{font-size:19px;margin-bottom:6px}.step p{margin:0;color:var(--mu);font-size:16.5px}
+.step.act{border-color:var(--gd);box-shadow:0 0 0 1px rgba(217,164,65,.4),0 16px 40px rgba(15,42,74,.12)}
+.step.act .n{background:var(--nv);color:#F4EDE0}
+.mech{font-size:16px;color:var(--mu);padding:14px 18px;border-left:3px solid var(--gd);background:rgba(217,164,65,.1);border-radius:0 14px 14px 0}
+.app{padding:0;overflow:hidden;display:flex;flex-direction:column;height:576px}
+.apbar{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--ln);font:600 14px 'JetBrains Mono',monospace;color:var(--mu)}
+.apbar img{width:26px;height:26px}.apbar .lab{margin-left:auto;color:var(--dim);font-size:12px}
+.chat{flex:1;padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+.msg{align-self:flex-end;max-width:88%;background:#E8EEF6;border:1px solid rgba(15,42,74,.12);border-radius:18px 18px 4px 18px;padding:14px 16px;font-size:16px;line-height:1.45}
+.msg mark{background:rgba(255,200,87,.0);color:inherit;border-radius:4px;transition:background .6s}
+.msg.hl mark{background:rgba(217,164,65,.38)}
+.ctl{display:flex;gap:12px;align-items:center;padding:14px 20px;border-top:1px solid var(--ln)}
+.btn{border:0;border-radius:14px;padding:13px 22px;min-height:48px;font-weight:800;font-size:17px;background:var(--nv);color:#F4EDE0;box-shadow:0 8px 20px rgba(15,42,74,.25);transition:transform .2s,box-shadow .3s,opacity .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,42,74,.32)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.ghost{background:transparent;border:1px solid var(--ln);box-shadow:none;color:var(--mu)}
+.prog{flex:1;font:600 14px 'JetBrains Mono',monospace;color:var(--cy)}
+.prog .bar{margin-top:8px;height:6px}.prog .bar i{transition:width .5s linear}
+.res{display:none;background:#FFF8F4;border:1px solid rgba(184,50,31,.3);border-radius:18px;padding:16px 18px;font-size:15.5px;line-height:1.45;max-width:96%}
+.res.show{display:block;animation:rin .7s var(--e) both}
+.verd{display:flex;align-items:center;gap:10px;color:var(--red);font-weight:800;font-size:17px}
+.verd i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.risk100{margin:10px 0 4px;height:6px;border-radius:6px;background:rgba(184,50,31,.12);overflow:hidden}.risk100 b{display:block;height:100%;width:0;background:var(--red);transition:width 1.2s var(--e)}
+.res .k{color:var(--dim);font-size:13.5px}
+.res h4{margin:12px 0 6px;font-size:15px}
+.mstep{display:grid;grid-template-columns:28px 1fr;gap:10px;margin-top:8px;opacity:0;transform:translateX(10px);transition:.5s var(--e)}
+.mstep.show{opacity:1;transform:none}
+.mstep span{width:26px;height:26px;border-radius:50%;background:#B8321F;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.mstep q{color:var(--amb);quotes:"«" "»"}
+.demo-note{font-size:13px;color:var(--dim);padding:0 20px 12px}
+</style>
+<section class="slide" data-title="Как это работает" aria-label="Слайд 3">
+<div class="top r"><span class="mini"><img src="logo.png" alt="">КАЛКАН</span><span>Слайд <b>3</b> из 6</span></div>
+<h2 class="h2 r" style="--d:1">Суть идеи: переслал сообщение — получил разбор</h2>
+<p class="sub r" style="--d:2">Как Калкан превращает подозрительное сообщение в понятный ответ — и защищает всю семью</p>
+<div class="s3">
+<div class="steps">
+<button class="glass step hov r act" style="--d:3" data-st="0"><span class="n">1</span><span><h3>Пересылаешь сообщение боту</h3><p>Сообщение, ссылку, номер, файл или скриншот — прямо из Telegram, WhatsApp или СМС. Регистрация не нужна.</p></span></button>
+<button class="glass step hov r" style="--d:4" data-st="1"><span class="n">2</span><span><h3>Калкан разбирает обман</h3><p>Сверяет с базой из 20 схем, частых в КР, проверяет ссылки и номера и ищет 4 шага манипуляции: доверие, выгода или страх, давление, опасная просьба.</p></span></button>
+<button class="glass step hov r" style="--d:5" data-st="2"><span class="n">3</span><span><h3>Получаешь ответ и план действий</h3><p>Вердикт без слова «безопасно», схема, цель мошенника и что сделать сейчас. Семейный режим: если опасное сообщение переслала мама или дедушка — дети сразу получают сигнал.</p></span></button>
+<div class="mech r" style="--d:6"><b style="color:var(--ink)">Механика работы:</b> ни денег, ни ссылки, ни кода — но бот находит все 4 шага и объясняет, зачем просят паспорт.</div>
+</div>
+<div class="glass app r sc" style="--d:4">
+<div class="apbar"><img src="logo.png" alt="">@kalkan_check_bot<span class="lab">Ответ Калкана на «бесплатный форум»</span></div>
+<div class="chat" id="chat">
+<div class="msg" id="msg">Здравствуйте! <mark>Ваш контакт нам передали коллеги.</mark> Приглашаем вас принять участие в Международном молодежном форуме лидеров в Стамбуле. <mark>Участие бесплатное, организаторы оплачивают проживание и перелет.</mark> Для регистрации <mark>пришлите, пожалуйста, копию паспорта.</mark> <mark>Просим ответить сегодня, количество мест ограничено.</mark></div>
+<div class="res" id="res">
+<div class="verd"><i></i>Очень похоже на мошенничество</div>
+<div style="margin-top:6px">Похоже на схему: <b>Фейковые гранты, форумы, стипендии и поездки</b></div>
+<div class="risk100"><b id="rb"></b></div>
+<div class="k">Уровень риска: 100/100 · оценка по признакам, а не вероятность</div>
+<h4>Почему я так думаю</h4>
+<div>Приглашают на «международный форум»: участие бесплатное, перелёт и проживание оплачены. Для «регистрации» просят копию паспорта, а ответить нужно срочно. Документы потом используют для кредитов и регистрации фирм на ваше имя.</div>
+<h4>4 шага манипуляции — найдены все</h4>
+<div class="mstep"><span>1</span><div><b>Доверие</b> — ссылаются на коллег и знакомых, организатор не указан: <q>Ваш контакт нам передали коллеги</q></div></div>
+<div class="mstep"><span>2</span><div><b>Выгода</b> — <q>Участие бесплатное, организаторы оплачивают проживание и перелет</q></div></div>
+<div class="mstep"><span>3</span><div><b>Давление</b> — <q>Просим ответить сегодня, количество мест ограничено</q></div></div>
+<div class="mstep"><span>4</span><div><b>Опасная просьба</b> — <q>пришлите, пожалуйста, копию паспорта</q></div></div>
+</div>
+</div>
+<div class="ctl"><button class="btn" id="chk">Проверить</button><button class="btn ghost" id="rst" hidden>Сначала</button><div class="prog" id="prog" hidden><span id="pt">Сверяю с базой из 20 схем…</span><div class="bar"><i id="pb" style="width:0"></i></div></div></div>
+<div class="demo-note">Демо-сценарий на примере со слайда. Разбор сокращён; цитаты взяты из самого сообщения.</div>
+</div>
+</div>
+</section>
+
+<!-- SLIDE 4 -->
+<style>
+.tbl{margin-top:22px;padding:6px 8px;overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:17px}
+.tbl th{text-align:left;font:600 13px 'JetBrains Mono',monospace;color:var(--dim);padding:12px 16px;border-bottom:1px solid var(--ln)}
+.tbl td{padding:14px 16px;border-bottom:1px solid rgba(15,42,74,.08);vertical-align:middle;color:var(--mu)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background .3s}.tbl tbody tr:hover{background:rgba(217,164,65,.1)}
+.tbl td:first-child{color:var(--ink);font-weight:800;white-space:nowrap}
+.tbl td.c{font:600 16px 'JetBrains Mono',monospace;color:var(--ok);white-space:nowrap}
+.ico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(15,42,74,.06);border:1px solid var(--ln);margin-right:12px;vertical-align:middle}
+.ico svg{width:18px;height:18px;stroke:var(--nv);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--ink)}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:blink 2s ease-in-out infinite}
+.st.w i{background:var(--gd)}
+@keyframes blink{50%{opacity:.35}}
+.risks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.risk{padding:18px 22px;text-align:left;width:100%;border-radius:22px}
+.risk .rt{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.risk h3{margin:0;font-size:18px}
+.risk .pl{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;color:var(--cy);font-size:20px;transition:transform .4s var(--e)}
+.risk .sol{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e)}
+.risk .sol>div{overflow:hidden;color:var(--mu);font-size:16.5px}
+.risk .sol p{margin:12px 0 0}
+.risk[aria-expanded=true]{border-color:rgba(46,125,91,.45)}
+.risk[aria-expanded=true] .sol{grid-template-rows:1fr}
+.risk[aria-expanded=true] .pl{transform:rotate(45deg)}
+.hint{font-size:14px;color:var(--dim);margin-top:12px;display:flex;gap:16px;align-items:center}
+.lnk{background:none;border:0;color:var(--cy);font-weight:700;padding:8px 0;min-height:44px}
+</style>
+<section class="slide" data-title="Реалистичность" aria-label="Слайд 4">
+<div class="top r"><span class="mini"><img src="logo.png" alt="">КАЛКАН</span><span>Слайд <b>4</b> из 6</span></div>
+<h2 class="h2 r" style="--d:1">Реалистичность: прототип уже работает, бюджет 0 сом</h2>
+<p class="sub r" style="--d:2">Почему команда точно доведёт проект до реального результата ко 2-му этапу</p>
+<div class="glass tbl r" style="--d:3"><table>
+<thead><tr><th>Элемент запуска</th><th>Как реализуем своими силами</th><th>Затраты</th><th>Текущий статус</th></tr></thead>
+<tbody>
+<tr><td><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01"/></svg></span>Telegram-бот</td><td>Бесплатные Node.js и библиотека grammY, запуск на ноутбуке команды</td><td class="c">0 сом</td><td><span class="st"><i></i>Бот @kalkan_check_bot создан, код готов</span></td></tr>
+<tr><td><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>База схем мошенничества</td><td>Схемы из предупреждений Нацбанка и МВД, пополняем по реальным сообщениям</td><td class="c">0 сом</td><td><span class="st"><i></i>20 схем, 52 автотеста</span></td></tr>
+<tr><td><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Демо-сайт</td><td>Бесплатный хостинг GitHub Pages, проверка прямо в браузере</td><td class="c">0 сом</td><td><span class="st"><i></i>Работает онлайн</span></td></tr>
+<tr><td><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>Сервер 24/7</td><td>Бесплатный тариф облачного сервера; платный ИИ не нужен — бот работает по базе схем</td><td class="c">0 сом / мес</td><td><span class="st w"><i></i>Запуск в первые 3 дня после питча</span></td></tr>
+</tbody></table></div>
+<div class="risks">
+<button class="glass risk hov r" style="--d:4" aria-expanded="false"><div class="rt"><h3>Риск 1: бот пропустит мошенника</h3><span class="pl">+</span></div><div class="sol"><div><p><b style="color:var(--ok)">Решение:</b> никогда не говорит «безопасно»; ошибки, отмеченные кнопкой «Ошибка», разбираем и исправляем.</p></div></div></button>
+<button class="glass risk hov r" style="--d:5" aria-expanded="false"><div class="rt"><h3>Риск 2: ложные тревоги</h3><span class="pl">+</span></div><div class="sol"><div><p><b style="color:var(--ok)">Решение:</b> отличаем официальные каналы и предупреждения банков; в тестах 0 ложных тревог на 20 обычных сообщениях.</p></div></div></button>
+<button class="glass risk hov r" style="--d:6" aria-expanded="false"><div class="rt"><h3>Риск 3: страшно делиться данными</h3><span class="pl">+</span></div><div class="sol"><div><p><b style="color:var(--ok)">Решение:</b> не храним тексты сообщений — только итог проверки и номера мошенников.</p></div></div></button>
+</div>
+<div class="hint r" style="--d:7">Нажмите на риск, чтобы увидеть решение<button class="lnk" id="allr">Показать все решения</button></div>
+</section>
+
+<!-- SLIDE 5 -->
+<style>
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.tl-line{position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--nv),var(--gd));transform:scaleX(0);transform-origin:0 50%;transition:transform 1.6s var(--e) .5s}
+.on .tl-line{transform:scaleX(1)}
+.ph{position:relative;padding-top:46px}
+.dot{position:absolute;top:4px;left:22px;width:24px;height:24px;border-radius:50%;background:var(--card);border:3px solid var(--gd);box-shadow:0 0 0 6px rgba(217,164,65,.18)}
+.phc{padding:18px 20px;height:100%}
+.phc .when{font:700 15px 'JetBrains Mono',monospace;color:var(--cy)}
+.phc .lb{font:600 12px 'JetBrains Mono',monospace;color:var(--dim);margin:12px 0 4px}
+.phc p{margin:0;font-size:16.5px;color:var(--mu)}
+.phc .out{color:var(--ink);font-weight:700}
+.kpih{margin:20px 0 10px;font-size:19px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi{padding:18px 22px}
+.kpi .num{font-size:44px}
+.kpi p{margin:6px 0 0;color:var(--mu);font-size:16.5px}
+.kpi .bar{margin-top:12px;height:8px}
+</style>
+<section class="slide" data-title="Дорожная карта" aria-label="Слайд 5">
+<div class="top r"><span class="mini"><img src="logo.png" alt="">КАЛКАН</span><span>Слайд <b>5</b> из 6</span></div>
+<h2 class="h2 r" style="--d:1">Дорожная карта: от прототипа к первым 100 пользователям</h2>
+<p class="sub r" style="--d:2">Конкретные шаги и KPI ко 2-му этапу. Уже сейчас <b style="color:var(--ink)">39 из 47</b> опрошенных готовы пользоваться ботом, <b style="color:var(--ink)">7</b> записались в тестировщики</p>
+<div class="tl">
+<div class="tl-line"></div>
+<div class="ph r" style="--d:3"><span class="dot"></span><div class="glass phc hov"><div class="when">Дни 1–3 после питча</div><div class="lb">Конкретное действие команды</div><p>Доработка по рекомендациям жюри, запуск бота на сервере</p><div class="lb">Измеримый результат ко 2-му этапу</div><p class="out">Бот отвечает круглосуточно</p></div></div>
+<div class="ph r" style="--d:5"><span class="dot"></span><div class="glass phc hov"><div class="when">Неделя 1</div><div class="lb">Конкретное действие команды</div><p>Расширение опроса до 100+ человек, сбор 50+ реальных мошеннических сообщений</p><div class="lb">Измеримый результат ко 2-му этапу</div><p class="out">Отчёт по опросу (n ≥ 100) и база реальных примеров</p></div></div>
+<div class="ph r" style="--d:7"><span class="dot"></span><div class="glass phc hov"><div class="when">Неделя 2</div><div class="lb">Конкретное действие команды</div><p>Прогон реальных сообщений через бота, новые схемы, интерфейс на кыргызском</p><div class="lb">Измеримый результат ко 2-му этапу</div><p class="out">Отчёт о точности на реальных сообщениях</p></div></div>
+<div class="ph r" style="--d:9"><span class="dot"></span><div class="glass phc hov"><div class="when">Недели 3–4</div><div class="lb">Конкретное действие команды</div><p>Пилот в семейном режиме: 7 тестировщиков подключают родителей, бабушек и дедушек; затем местные сообщества</p><div class="lb">Измеримый результат ко 2-му этапу</div><p class="out">100+ пользователей, 30+ семей, 300+ проверок</p></div></div>
+</div>
+<h3 class="kpih r" style="--d:10">Главные метрики успеха (KPI) к защите 2-го этапа:</h3>
+<div class="kpis">
+<div class="glass kpi hov r sc" style="--d:11"><div class="num"><span data-count="100">0</span>+ <small>человек</small></div><p>охвачено опросом (сейчас 47)</p><span class="bar"><i style="--w:47%"></i></span></div>
+<div class="glass kpi hov r sc" style="--d:12"><div class="num"><span data-count="50">0</span>+ <small>сообщений</small></div><p>реальных примеров в тестах</p></div>
+<div class="glass kpi hov r sc" style="--d:13"><div class="num"><span data-count="30">0</span>+ <small>семей</small></div><p>в семейном режиме</p></div>
+<div class="glass kpi hov r sc" style="--d:14"><div class="num"><span data-count="300">0</span>+ <small>проверок</small></div><p>за время пилота</p></div>
+</div>
+</section>
+
+<!-- SLIDE 6 -->
+<style>
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.mem{padding:15px 18px;position:relative;overflow:hidden}
+.mem::after{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.22),transparent 70%);opacity:0;transition:opacity .4s}
+.mem:hover::after{opacity:1}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 18px Manrope;color:#F4EDE0;background:var(--nv);margin-bottom:10px}
+.mem h3{font-size:20px}.mem .role{font:600 14px 'JetBrains Mono',monospace;color:var(--cy);margin:6px 0 10px}
+.mem p{margin:0;color:var(--mu);font-size:16px}
+.mem .spk{margin-top:10px;font:600 13px 'JetBrains Mono',monospace;color:var(--dim)}
+.princ{margin-top:16px;padding:16px 24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;font-size:19px}
+.princ img{width:54px;height:54px}
+</style>
+<section class="slide" data-title="Команда" aria-label="Слайд 6">
+<div class="top r"><span class="mini"><img src="logo.png" alt="">КАЛКАН</span><span>Слайд <b>6</b> из 6</span></div>
+<h2 class="h2 r" style="--d:1">Команда проекта и план защиты (4 мин + 2 мин вопросы)</h2>
+<p class="sub r" style="--d:2">Чёткое распределение зон ответственности при общей командной ответственности за результат</p>
+<div class="team" id="team"></div>
+<div class="glass princ r" style="--d:12"><img src="logo.png" alt=""><div><b>Принцип команды:</b> каждый отвечает за свой участок, но при любых сложностях решаем проблему вместе. Все 8 участников знают проект целиком и готовы отвечать на вопросы жюри.</div></div>
+</section>
+
+<!-- FINALE -->
+<style>
+.fin{display:grid;place-items:center;text-align:center;padding-bottom:110px}
+.fin .logo-w{width:420px;height:420px}.fin .logo-w img{width:280px;height:280px}
+.fin h2{font-size:64px;margin-top:10px}
+.fin p{color:var(--mu);font-size:22px;margin:14px 0 26px}
+.on .burst{animation:burst 1.6s var(--e) .3s both}
+@keyframes burst{from{transform:scale(.2);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.burst{position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid var(--gd);opacity:0}
+</style>
+<section class="slide fin" data-title="Финал" aria-label="Финал">
+<div style="display:grid;place-items:center">
+<div class="logo-w"><span class="burst"></span><div class="ring c"></div><div class="ring b"></div><div class="ring a"></div><div class="ring"></div><img src="logo.png" alt="Логотип Калкан"></div>
+<h2 class="r" style="--d:6">«<span style="color:var(--nv)">Калкан</span>»</h2>
+<p class="r" style="--d:7">Кибербезопасность для всех · проверка на мошенничество за секунды</p>
+<button class="btn r" style="--d:8" id="again">Смотреть сначала</button>
+</div>
+</section>
+
+</div>
+
+<style>
+#prog-top{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--nv),var(--gd));transition:width .6s var(--e);z-index:5}
+#nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:18px;background:rgba(255,252,246,.92);border:1px solid var(--ln);box-shadow:0 8px 24px rgba(15,42,74,.12);z-index:6;transition:opacity .5s,transform .5s var(--e)}
+#nav.idle{opacity:0;transform:translate(-50%,12px);pointer-events:none}
+.nb{width:46px;height:46px;border:0;border-radius:12px;background:transparent;display:grid;place-items:center;transition:background .25s}
+.nb:hover{background:rgba(15,42,74,.07)}.nb:disabled{opacity:.3;cursor:default;background:none}
+.nb svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:6px;padding:0 8px}
+.dt{width:12px;height:12px;border-radius:99px;border:0;padding:0;background:rgba(15,42,74,.2);transition:width .4s var(--e),background .3s;position:relative}
+.dt::before{content:"";position:absolute;inset:-16px -3px}
+.dt.on{width:34px;background:var(--nv)}
+#cnt{font:600 14px 'JetBrains Mono',monospace;color:var(--mu);padding:0 10px;min-width:110px;text-align:center;white-space:nowrap}
+.sep{width:1px;height:28px;background:var(--ln);margin:0 4px}
+</style>
+<div id="prog-top"></div>
+<nav id="nav" aria-label="Навигация по слайдам">
+<button class="nb" id="prev" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+<div class="dots" id="dots"></div>
+<button class="nb" id="next" aria-label="Следующий слайд"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+<span id="cnt">1 / 6</span>
+<span class="sep"></span>
+<button class="nb" id="restart" aria-label="Начать сначала" title="Сначала (Home)"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+<button class="nb" id="fs" aria-label="Полноэкранный режим" title="Полный экран (F)"><svg viewBox="0 0 24 24" id="fsi"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</nav>
+</div>
+
+<script>
+{
+const stage=document.getElementById('stage'),slides=[...stage.querySelectorAll('.slide')],N=slides.length-1;
+const team=[['Бекжан','Team Leader и ИИ','Сроки, связь с наставником, база схем и ИИ.','Спикер: слайды 1 и 6'],['Мирас','Researcher','Цифры и источники, похожие проекты.','Спикер: слайд 2'],['Марьям','Researcher','Опрос людей разных возрастов, реальные сообщения.','Спикер: слайд 2'],['Али','Developer','Telegram-бот: запуск, работа, безопасность.','Спикер: слайд 3'],['Атай','Designer','Слайды, демо-сайт, живая демонстрация.','Спикер: слайд 3'],['Аян','QA','Тестирование и точность бота.','Спикер: слайд 4'],['Нурдан','Trust','Защита данных, честность бота, тайминг.','Спикер: слайд 4'],['Амаль','Impact','Польза для людей, семейный режим, пилот с семьями.','Спикер: слайд 5']];
+document.getElementById('team').innerHTML=team.map((m,i)=>`<div class="glass mem hov r sc" style="--d:${i+3}" tabindex="0"><div class="av">${m[0][0]}</div><h3>${m[0]}</h3><div class="role">${m[1]}</div><p>${m[2]}</p><div class="spk">${m[3]}</div></div>`).join('');
+
+let cur=-1;
+const dots=document.getElementById('dots');
+dots.innerHTML=Array.from({length:N},(_,i)=>`<button class="dt" aria-label="Слайд ${i+1}: ${slides[i].dataset.title}"></button>`).join('');
+const dotEls=[...dots.children];
+dotEls.forEach((d,i)=>d.onclick=()=>go(i));
+
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function counters(s){s.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now()+500,dur=1500;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=fmt(t)+suf;return}
+ el.textContent='0';const f=now=>{const p=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(t*e))+(p>=1?suf:'');if(p<1&&slides[cur]===s)requestAnimationFrame(f);else el.textContent=fmt(t)+suf};requestAnimationFrame(f)})}
+
+function go(i){
+ i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+ slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('past',k<i)});
+ cur=i;counters(slides[i]);
+ dotEls.forEach((d,k)=>{d.classList.toggle('on',k===Math.min(i,N-1));d.setAttribute('aria-current',k===i?'step':'false')});
+ document.getElementById('cnt').textContent=i>=N?'Финал':`${i+1} / ${N}`;
+ document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===slides.length-1;
+ document.getElementById('prog-top').style.width=(Math.min(i+1,N)/N*100)+'%';
+ if(i===2)resetDemo();
+ try{history.replaceState(null,'',i?'#slide-'+(i+1):location.pathname+location.search)}catch(e){}
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('restart').onclick=()=>go(0);
+document.getElementById('again').onclick=()=>go(0);
+
+/* fullscreen */
+const fsb=document.getElementById('fs'),fsi=document.getElementById('fsi');
+fsb.onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){fsb.title='Полный экран недоступен в этом окне'}};
+document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;fsb.setAttribute('aria-label',on?'Выйти из полноэкранного режима':'Полноэкранный режим');fsi.innerHTML=on?'<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>':'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'});
+
+/* keys */
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.target.closest('button'))){e.preventDefault();go(cur+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+ else if(k==='Home'){go(0)}else if(k==='End'){go(slides.length-1)}
+ else if(k==='f'||k==='F'||k==='а'||k==='А'){fsb.click()}
+ wake()});
+
+/* swipe */
+let sx=null,sy=0;
+stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4)go(cur+(dx<0?1:-1));sx=null;wake()},{passive:true});
+
+/* scale + parallax */
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${s}) translate(-50%,-50%)`}
+addEventListener('resize',fit);fit();
+const pxEls=[...document.querySelectorAll('[data-px]')];
+document.addEventListener('pointermove',e=>{wake();const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;pxEls.forEach(el=>{const d=+el.dataset.px;el.style.translate=`${x*d}px ${y*d}px`})});
+
+/* nav auto-hide */
+const nav=document.getElementById('nav');let it;
+function wake(){nav.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>{if(!nav.matches(':hover,:focus-within'))nav.classList.add('idle')},3000)}
+wake();
+
+/* step highlight */
+const stepBtns=[...document.querySelectorAll('.step')];
+function setStep(n){stepBtns.forEach((b,k)=>b.classList.toggle('act',k===n))}
+stepBtns.forEach((b,k)=>b.onclick=()=>setStep(k));
+
+/* demo */
+const chk=document.getElementById('chk'),rst=document.getElementById('rst'),prog=document.getElementById('prog'),pt=document.getElementById('pt'),pb=document.getElementById('pb'),res=document.getElementById('res'),msg=document.getElementById('msg'),chat=document.getElementById('chat'),rb=document.getElementById('rb');
+let timers=[];
+function resetDemo(){timers.forEach(clearTimeout);timers=[];chk.hidden=false;chk.disabled=false;rst.hidden=true;prog.hidden=true;pb.style.width='0';res.classList.remove('show');msg.classList.remove('hl');rb.style.width='0';res.querySelectorAll('.mstep').forEach(m=>m.classList.remove('show'));setStep(0);chat.scrollTop=0}
+chk.onclick=()=>{chk.disabled=true;prog.hidden=false;setStep(1);
+ const ph=['Сверяю с базой из 20 схем…','Проверяю ссылки и номера…','Ищу 4 шага манипуляции…'];
+ ph.forEach((t,k)=>timers.push(setTimeout(()=>{pt.textContent=t;pb.style.width=((k+1)/3*100)+'%';if(k===2)msg.classList.add('hl')},k*750)));
+ timers.push(setTimeout(()=>{chk.hidden=true;prog.hidden=true;rst.hidden=false;res.classList.add('show');setStep(2);
+  requestAnimationFrame(()=>{rb.style.width='100%'});
+  res.querySelectorAll('.mstep').forEach((m,k)=>timers.push(setTimeout(()=>{m.classList.add('show');chat.scrollTo({top:chat.scrollHeight,behavior:'smooth'})},400+k*350)))},2400))};
+rst.onclick=resetDemo;
+
+/* risks */
+const risks=[...document.querySelectorAll('.risk')];
+risks.forEach(r=>r.onclick=()=>r.setAttribute('aria-expanded',r.getAttribute('aria-expanded')!=='true'));
+const allr=document.getElementById('allr');
+allr.onclick=()=>{const open=risks.some(r=>r.getAttribute('aria-expanded')!=='true');risks.forEach(r=>r.setAttribute('aria-expanded',open));allr.textContent=open?'Скрыть решения':'Показать все решения'};
+
+const m=/^#slide-(\d)$/.exec(location.hash);
+go(m?Math.min(+m[1],N)-1:0);
+}
+</script>
+</body>
+</html>
